@@ -55,6 +55,10 @@ ModuleDefinition ConsoleModule = new ModuleDefinition("Console");
 SimObject obj = ConsoleModule.As<SimObject>();
 ModuleDefinition def2 = obj.As<ModuleDefinition>();
 ```
+It is mostly useful for cases like this:
+```C#
+MeshComponent mesh = spheres.FindComponent("TestSphere2").As<MeshComponent>();
+```
 
 # Creating new objects
 Creating new instances of objects works very similarly to how it is in C++, you create the object, then you register it:
