@@ -122,4 +122,104 @@ ModuleDatabase.LoadExplicit("GUIExample");
 ModuleDatabase.LoadExplicit("SysGUIExample");
 ```
 
-We can now add 
+For these:
+```C
+function onExit()
+{
+    // Unload the AppCore module.
+    ModuleDatabase.unloadExplicit( "AppCore" );
+}
+
+function androidBackButton(%val)
+{
+	if (%val) {
+		//Add code here for other options the back button can do like going back a screen.  the quit should happen at your main menu.
+
+		quit();
+	}
+
+}
+```
+
+We can simply add new C# methods, and annottate them with the _ConsoleFunction_ attribute like this:
+
+```C#
+[ConsoleFunction]
+public static void onExit()
+{
+   // Unload the AppCore module.
+   ModuleDatabase.UnloadExplicit("AppCore");
+}
+
+[ConsoleFunction]
+public static void androidBackButton(string val)
+{
+   // Quit on button down
+   if (val == "1")
+      Engine.Quit();
+}
+```
+
+Then for the _00-Console/modules/GUIExample/main.tcs_ we have TorqueScript like this:
+```C
+function GUIExample::create(%this)
+{   
+    Console.add( TamlRead("./gui/ExampleDialog.gui.taml") );
+    Canvas.pushDialog(ExampleDialog);
+}
+
+function GUIExample::destroy( %this )
+{
+
+}
+```
+
+For this, we need a ConsoleClass:
+```C#
+[ConsoleClass]
+class GUIExample : SimSet
+{
+   public void create()
+   {
+      ModuleDefinition ConsoleModule = new ModuleDefinition("Console");
+      ConsoleModule.Add(Engine.TamlRead("modules/GUIExample/1/gui/ExampleDialog.gui.taml", "xml"));
+      GuiCanvas Canvas = new GuiCanvas("Canvas");
+      Canvas.PushDialog(new GuiControl("ExampleDialog"), 0);
+   }
+
+   public void destroy()
+   {
+      //
+   }
+}
+```
+
+Finally, the _SysGUIExample/main.tcs_ file can be replaced with:
+```C#
+[ConsoleClass]
+class SysGUIExample : SimSet
+{
+   public void create()
+   {
+      SysGUI.BeginScrollArea("My first SysGUI Dialog!", 5, 5, 200, 200);
+      SysGUI.Separator();
+      SysGUI.Label("Hello World!");
+      SysGUI.CheckBox("Checked!", true);
+      SysGUI.CheckBox("Unchecked!", false);
+      SysGUI.Button("Click Me.", "");
+      SysGUI.TextInput("Put Text: ", "In Here!");
+      SysGUI.Separator();
+      SysGUI.EndScrollArea();
+      SysGUI.SetEnabled(true);
+   }
+
+   public void destroy()
+   {
+      //
+   }
+}
+```
+
+And that's it!
+
+Oh no, just one final thing! Remember to replace the `ScriptFile="main.tsc"` from all the _module.taml_
