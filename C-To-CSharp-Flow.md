@@ -1,4 +1,3 @@
-# TODO title
 In the engine, you can call script functions with the `Con::executef` function. For example, this is done in the "shutdownGame" function in the _defaultGame.cc_ file:
 ```Cpp
    // Perform the exit callback.
