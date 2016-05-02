@@ -23,6 +23,6 @@ The `CInterface::CallFunction` function calls the `mFunctionCallback` set in the
 
 For _ConsoleMethods_, the flow is very similar.
 
-The `CInterface::CallFunction then calls the `mFunctionCallback` set by the `SetCallbacks` function which is invoked by C# with references to the relevant C# functions. 
+The `CInterface::CallFunction` then calls the `mFunctionCallback` set by the `SetCallbacks` function which is invoked by C# with references to the relevant C# functions. 
 
 The Torque6 library sets this function to the `CallFunctionDelegate` in _Interop/Torque6.cs_ which calls the `EngineCallbacks.CallScriptFunction` which will look up in the dictionary of C#-ConsoleFunctions, and invoke the corresponding function. 
