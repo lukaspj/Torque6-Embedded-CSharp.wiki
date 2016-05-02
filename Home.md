@@ -25,7 +25,8 @@ The C# interop code, is everything in the [Torque6 C#-library][torque6-lib] it h
 * [[The flow from C# to Engine|CSharp-To-C-Flow]]
 
 ## The C# class-hierarchy generator
-This is a separate tool that I will release soon(tm)
+This is a separate tool that is located [here][C#-Generator]. It is currently undocumented, and in need of refactoring.
 
 [src/c-interface]: https://github.com/andr3wmac/Torque6/tree/master/src/c-interface
 [torque6-lib]: https://github.com/lukaspj/Torque6-Embedded-CSharp/tree/master/Torque6
+[C#-Generator]: https://github.com/lukaspj/Torque6-CSharp-Generator
