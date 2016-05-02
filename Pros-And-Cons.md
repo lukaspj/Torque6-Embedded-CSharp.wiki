@@ -1,4 +1,4 @@
-# C\#
+# C-Sharp
 
 + Use any existing .net framework 
 + Modern syntax
